@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every contiguous factor contains at most as many ones as the prefix of the same length.",
+      "id": "equal-length-factor-counts",
+      "lean_fragment": "∀ start len : ℕ, start + len ≤ n → ones occupied start len ≤ ones occupied 0 len",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation of $1,\\ldots,n$",
+      "id": "positive-length-permutation",
+      "lean_fragment": "order.Perm (List.range n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all $n+1$ states are prefix normal",
+      "id": "complete-flip-chain",
+      "lean_fragment": "∀ t : ℕ, t ≤ n → prefixNormal n (Finset.range n \\ (order.take t).toFinset)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "swaps of entries at neighboring positions of the permutation",
+      "id": "valid-neighbor-swaps",
+      "lean_fragment": "first = before ++ a :: b :: after ∧ second = before ++ b :: a :: after",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence may have zero swaps.",
+      "id": "finite-all-pairs-path",
+      "lean_fragment": "Relation.ReflTransGen (PrefixNormalConnectivity.step n) first second",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a1da4cfb0ef21e7548d4d251a66a9aead6e6efa",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether any pair of valid generators at the same positive length can be joined by finitely many adjacent-position exchanges through valid generators.",
+      "credit": "Duncan Adamson, Moritz Dudey, Pamela Fleischmann and Annika Huch pose the question in §3 and §4 of arXiv:2508.19619v1, dated 27 August 2025. Their Lemma 17 establishes validity of adjacent ascent exchanges. TrureTuring's pinned PrefixNormalGeneratorConnectivity.result gives the complete positive answer.",
+      "motivation": "The same length admits different orders for flipping ones to zeros through prefix-normal words. Adjacent exchanges compare those orders while preserving the validity of the whole chain.",
+      "statement": "Let $n\\ge 1$. A binary word is prefix normal if every contiguous factor contains at most as many ones as the prefix of the same length. A permutation of $1,\\ldots,n$ is a prefix-normal word chain generator if, starting with $1^n$ and setting the positions to zero in the order specified by the permutation, all $n+1$ states are prefix normal, including $1^n$ and $0^n$.\n\nFor every $n$, can any two such generators be joined by a finite sequence of swaps of entries at neighboring positions of the permutation, with every permutation along the sequence still a prefix-normal word chain generator? The sequence may have zero swaps.",
+      "title": "Connectivity of prefix-normal word chain generators"
+    },
+    "zh": {
+      "contribution": "原题问每个正长度下，任意两个有效生成元能否通过有限次相邻位置交换相连，并使沿途每个生成元都保持有效。",
+      "credit": "Duncan Adamson、Moritz Dudey、Pamela Fleischmann 和 Annika Huch 在 2025 年 8 月 27 日的 arXiv:2508.19619v1 第 3 节及结语提出此问。原文引理 17 证明交换相邻升序项保持有效。TrureTuring 固定提交中的 PrefixNormalGeneratorConnectivity.result 给出完整的肯定解答。",
+      "motivation": "同一长度可以有多种翻转次序，使二进制词从全 1 到全 0 的每个状态都保持前缀正规。相邻交换描述这些有效次序之间的关系。",
+      "statement": "设 $n\\ge 1$。若一个二进制词的每个连续因子所含的 $1$ 都不多于其等长前缀所含的 $1$，则称该词为前缀正规词。给定 $1,\\ldots,n$ 的一个排列，从 $1^n$ 出发，按排列指定的顺序将对应位置置为 $0$。若包括 $1^n$ 和 $0^n$ 在内的全部 $n+1$ 个状态均为前缀正规词，则称该排列为前缀正规词链生成元。\n\n对每个 $n$，任意两个这样的生成元之间，是否存在一条有限路径，每步交换当前排列中相邻位置上的两项，并且路径上的每个排列仍为前缀正规词链生成元？允许零步路径。",
+      "title": "前缀正规词链生成元的连通性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-012515-13BF-PrefixNormalGeneratorConnectivity",
+  "review_scope": {
+    "boundary_cases": "Empty factors give 0 ≤ 0. Both flip endpoints are included. Length one has a unique generator. Equal endpoints allow reflexivity.",
+    "correspondence": {
+      "conclusion": "A finite path of adjacent-position exchanges through valid generators joins the two endpoints.",
+      "correspondence": "Reindex positions and permutation values by i ↦ i+1. Use the occupied positions after the first t flips to represent source component t+1. Use the common prefix and suffix around the pair to express Figure 4.",
+      "definitions": "Definitions 1–3 and 6 compare factor counts with prefix counts and evaluate the full position-flip chain. Figure 4 gives the adjacent-position exchange.",
+      "hypotheses": "Every positive length and two permutations at that length whose n+1 flip states are prefix normal.",
+      "reviewer": "site-review-3MsrPcJ9SPXyIPcU_PVWEwaewthk6vP4hOnX2zYK7Uw",
+      "scope": "The all-pairs connectivity question in the cited v1. The source also asks about individual allowed swaps, insertion positions, counting and symmetric group relations.",
+      "source_statement": "Word Chain Generators for Prefix Normal Words, arXiv:2508.19619v1, §3 before Figure 4, PDF p. 9, https://arxiv.org/html/2508.19619v1#S3.p5.1. The question recurs in §4, PDF pp. 17–18, https://arxiv.org/html/2508.19619v1#S4.p2.1."
+    },
+    "dependencies": "The frozen target imports Mathlib only. Its positive proof adapter calls the full theorem in the fixed TrureTuring module D5.S1.Words.Permutations.PrefixNormalGeneratorConnectivity.",
+    "domains": "Positive natural word lengths, binary words represented as subsets of range n, and lists permuting range n.",
+    "nonvacuity": "Descending order leaves an initial interval of ones after every flip, providing a valid generator at each positive length.",
+    "preparer": "site-publication-5a1da4cfb0ef21e7548d4d251a66a9aead6e6efa",
+    "reviewer": "site-review-3MsrPcJ9SPXyIPcU_PVWEwaewthk6vP4hOnX2zYK7Uw",
+    "source_sha256": "b69495c3eba63142d00d5e2eb8ecfa37805ef20b117c78fea7ae3b7e9034df09",
+    "target_digest": "08d4c2cfe6e4cea92fb6dea28f9dee1d34d32125033c37e8c71dfda2f6d711f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Duncan Adamson",
+      "Moritz Dudey",
+      "Pamela Fleischmann",
+      "Annika Huch"
+    ],
+    "locator": "§3, paragraph before Figure 4 (PDF p. 9). “A question arises whether all prefix normal word chain generators of a certain length are connected by such swaps.” §4 Conclusion (PDF pp. 17–18). “Is there a path from any prefix normal generator to all others, just by swapping neighbouring numbers?”",
+    "path": "README.md",
+    "prior_credit": "Adamson, Dudey, Fleischmann, and Huch explicitly pose the all-pairs question in arXiv v1. Their Lemma 17 supplies validity of each adjacent-ascent exchange. The pinned TrureTuring theorem proves the full connectivity statement by sorting both endpoints into the same decreasing permutation through valid swaps, then reversing one of the paths.",
+    "revision": "5a1da4cfb0ef21e7548d4d251a66a9aead6e6efa",
+    "sha256": "b69495c3eba63142d00d5e2eb8ecfa37805ef20b117c78fea7ae3b7e9034df09"
+  },
+  "source_digest": "b69495c3eba63142d00d5e2eb8ecfa37805ef20b117c78fea7ae3b7e9034df09",
+  "sources": {
+    "README.md": {
+      "sha256": "b69495c3eba63142d00d5e2eb8ecfa37805ef20b117c78fea7ae3b7e9034df09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Interval.Finset.Nat\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.List.Perm.Basic\nimport Mathlib.Logic.Relation\n\n/-- The number of ones in the half-open window `[start, start + len)`. -/\ndef PrefixNormalConnectivity.ones (occupied : Finset ℕ) (start len : ℕ) : ℕ :=\n  (occupied ∩ Finset.Ico start (start + len)).card\n\n/-- Every factor inside the word has at most as many ones as its equal-length prefix. -/\ndef PrefixNormalConnectivity.prefixNormal (n : ℕ) (occupied : Finset ℕ) : Prop :=\n  ∀ start len : ℕ, start + len ≤ n → ones occupied start len ≤ ones occupied 0 len\n\n/-- The entries give the zero-based flip order. Check the state after each of the first\n`t` flips, including the initial state at `t = 0` and the final state at `t = n`. -/\ndef PrefixNormalConnectivity.generator (n : ℕ) (order : List ℕ) : Prop :=\n  order.Perm (List.range n) ∧\n    ∀ t : ℕ, t ≤ n → prefixNormal n (Finset.range n \\ (order.take t).toFinset)\n\n/-- A swap exchanges two neighboring entries and leaves both generators valid. -/\ndef PrefixNormalConnectivity.step (n : ℕ) (first second : List ℕ) : Prop :=\n  generator n first ∧ generator n second ∧\n    ∃ (before after : List ℕ) (a b : ℕ),\n      first = before ++ a :: b :: after ∧ second = before ++ b :: a :: after\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n → ∀ (first second : List ℕ),\n    PrefixNormalConnectivity.generator n first → PrefixNormalConnectivity.generator n second →\n    Relation.ReflTransGen (PrefixNormalConnectivity.step n) first second\n",
+    "state": "preparing",
+    "target_digest": "08d4c2cfe6e4cea92fb6dea28f9dee1d34d32125033c37e8c71dfda2f6d711f5"
+  },
+  "target_id": "proposition"
+}
