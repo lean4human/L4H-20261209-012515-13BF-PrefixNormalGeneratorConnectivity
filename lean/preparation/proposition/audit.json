@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero gives equal zero counts. A factor ending at the last source position is included by start + len ≤ n.",
+      "clause": "equal-length-factor-counts",
+      "conclusion": "Each factor has at most as many ones as its equal-length prefix, equivalent to Definitions 1–2 because that prefix is itself a factor.",
+      "definitions": "With zero-based coordinates, the cardinality of occupied ∩ [start,start+len) measures exactly the ones in that factor. Starting at zero gives its equal-length prefix.",
+      "dependencies": "Mathlib Finset.Ico, intersection and card.",
+      "hypotheses": "The factor must lie inside the length-n word. The generator predicate supplies occupied sets contained in range n.",
+      "nonvacuity": "The initial all-one word has exactly len ones in every length-len factor.",
+      "quantifiers": "For every start and length with start + length ≤ n.",
+      "scope_and_credit": "Definitions 1–2 and the abstract give the authors' intended natural-number count comparison, including factors with no ones.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the unique order is [0] in Lean, corresponding to [1] in the source.",
+      "clause": "positive-length-permutation",
+      "conclusion": "Both endpoints have exactly the source permutation domain.",
+      "definitions": "Adding one to each entry bijectively reindexes List.range n to the source set 1 through n.",
+      "dependencies": "Mathlib List.range and List.Perm.",
+      "hypotheses": "The top-level hypothesis 0 < n matches the source convention. List.Perm gives length n and one occurrence of each flip index.",
+      "nonvacuity": "For each positive n the reverse of List.range n is a generator. Each state then has an initial interval of ones.",
+      "quantifiers": "Every positive n and any two orders of that length.",
+      "scope_and_credit": "The author's positive natural numbers and Definition 6 fix the length domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The occupied sets at t=0 and t=n are range n and the empty set. For a swapped pair after q entries, the only possibly different state is t=q+1, source component q+2, as in Figure 5.",
+      "clause": "complete-flip-chain",
+      "conclusion": "The generator predicate requires prefix normality of every chain word.",
+      "definitions": "The ones remaining after t flips are range n with the first t entries removed. This is source chain component t+1 by the recurrence after Definition 6.",
+      "dependencies": "Finset.range, set difference, List.take and List.toFinset.",
+      "hypotheses": "The original positions begin as ones and the permutation flips each exactly once.",
+      "nonvacuity": "The descending order successively removes the rightmost one, so all of its chain words satisfy the comparison.",
+      "quantifiers": "Every t from 0 through n, inclusive.",
+      "scope_and_credit": "Definitions 3 and 6 and the explicit recurrence supply the finite flip sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shared prefix or suffix can be empty. There is no adjacent pair at length one.",
+      "clause": "valid-neighbor-swaps",
+      "conclusion": "A step performs exactly one permitted adjacent-position exchange. Symmetry follows by exchanging the roles of a and b.",
+      "definitions": "The two list identities express the operation pictured in Figure 4. Swapping entry values at those adjacent positions preserves the permutation domain.",
+      "dependencies": "The step uses lists and the generator predicate.",
+      "hypotheses": "Both lists satisfy generator n, so every step stays among the valid generators. The two swapped values are distinct by the permutation property.",
+      "nonvacuity": "At n=4 the paper's valid generators 3421 and 4321 give a concrete step by exchanging their first two entries.",
+      "quantifiers": "There is a shared list segment before and after each swapped pair of entries.",
+      "scope_and_credit": "Figure 4 specifies adjacency of positions. Lemma 17 supplies validity of ascending-pair exchanges, and Theorem 20 supplies a local criterion. The first question in §3 concerns global reachability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints admit the reflexive zero-step path.",
+      "clause": "finite-all-pairs-path",
+      "conclusion": "Every pair is connected by a finite path of valid adjacent swaps.",
+      "definitions": "Reflexive-transitive closure supplies a finite sequence of the preceding steps.",
+      "dependencies": "Mathlib Relation.ReflTransGen. The fixed TrureTuring result gives the full positive answer at the target type.",
+      "hypotheses": "The same n is used for both endpoints and for each step along the path.",
+      "nonvacuity": "Every length has the descending generator. At length four there are distinct valid generators, including 3421 and 4321.",
+      "quantifiers": "Every positive length and every pair of valid generators at that length.",
+      "scope_and_credit": "The four authors pose the full question in §3 and §4 of arXiv v1. TrureTuring commit 780a0667dd08f5c8c192a3aac162200c3af08b9a supplies the full Lean result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3056a1c8274eb244a6a4b8d64c0f46e78764677f94f0df13276e4b64b886ef4d",
+  "repository": "lean4human/L4H-20261209-012515-13BF-PrefixNormalGeneratorConnectivity",
+  "reviewer_operation": "site-review-3MsrPcJ9SPXyIPcU_PVWEwaewthk6vP4hOnX2zYK7Uw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four authors' full connectivity question appears before Figure 4 and is restated in the v1 Conclusion. The frozen English and Chinese statements retain all positive lengths, both endpoint generators, all n+1 states for each generator, the adjacency of positions, and the validity of every generator along a finite path. The verified arXiv v1 PDF and HTML locate both passages, and the institutional accepted manuscript repeats them. The cited source version provides local swap results and still poses the global question. Independently compiled TrureTuring result covers every positive length at the exact frozen Lean target type.",
+  "source_digest": "b69495c3eba63142d00d5e2eb8ecfa37805ef20b117c78fea7ae3b7e9034df09",
+  "target_id": "proposition"
+}
