@@ -24,6 +24,30 @@
           "value": "连通性决定能否从一个有效生成次序出发，通过保持整条词链前缀正规性的相邻交换，到达同长的所有其他生成次序。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty factors give 0 ≤ 0. Both flip endpoints are included. Length one has a unique generator. Equal endpoints allow reflexivity.",
+        "correspondence": {
+          "conclusion": "A finite path of adjacent-position exchanges through valid generators joins the two endpoints.",
+          "correspondence": "Reindex positions and permutation values by i ↦ i+1. Use the occupied positions after the first t flips to represent source component t+1. Use the common prefix and suffix around the pair to express Figure 4.",
+          "definitions": "Definitions 1–3 and 6 compare factor counts with prefix counts and evaluate the full position-flip chain. Figure 4 gives the adjacent-position exchange.",
+          "hypotheses": "Every positive length and two permutations at that length whose n+1 flip states are prefix normal.",
+          "reviewer": "site-review-3MsrPcJ9SPXyIPcU_PVWEwaewthk6vP4hOnX2zYK7Uw",
+          "scope": "The all-pairs connectivity question in the cited v1. The source also asks about individual allowed swaps, insertion positions, counting and symmetric group relations.",
+          "source_statement": "Word Chain Generators for Prefix Normal Words, arXiv:2508.19619v1, §3 before Figure 4, PDF p. 9, https://arxiv.org/html/2508.19619v1#S3.p5.1. The question recurs in §4, PDF pp. 17–18, https://arxiv.org/html/2508.19619v1#S4.p2.1."
+        },
+        "dependencies": "The frozen target imports Mathlib only. Its positive proof adapter calls the full theorem in the fixed TrureTuring module D5.S1.Words.Permutations.PrefixNormalGeneratorConnectivity.",
+        "domains": "Positive natural word lengths, binary words represented as subsets of range n, and lists permuting range n.",
+        "evidence": {
+          "audit_sha256": "5b9d1dd337f060f639d16b7dc5e63191b1c4c06b47e043add99efe46cb24cbd0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3056a1c8274eb244a6a4b8d64c0f46e78764677f94f0df13276e4b64b886ef4d"
+        },
+        "nonvacuity": "Descending order leaves an initial interval of ones after every flip, providing a valid generator at each positive length.",
+        "preparer": "site-publication-5a1da4cfb0ef21e7548d4d251a66a9aead6e6efa",
+        "reviewer": "site-review-3MsrPcJ9SPXyIPcU_PVWEwaewthk6vP4hOnX2zYK7Uw",
+        "source_sha256": "b69495c3eba63142d00d5e2eb8ecfa37805ef20b117c78fea7ae3b7e9034df09",
+        "target_digest": "08d4c2cfe6e4cea92fb6dea28f9dee1d34d32125033c37e8c71dfda2f6d711f5"
+      },
       "source": {
         "authors": [
           "Duncan Adamson",
@@ -37,7 +61,7 @@
         "revision": "5a1da4cfb0ef21e7548d4d251a66a9aead6e6efa",
         "sha256": "b69495c3eba63142d00d5e2eb8ecfa37805ef20b117c78fea7ae3b7e9034df09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "08d4c2cfe6e4cea92fb6dea28f9dee1d34d32125033c37e8c71dfda2f6d711f5"
     }
   }
