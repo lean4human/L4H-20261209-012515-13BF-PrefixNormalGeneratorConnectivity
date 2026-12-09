@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-012515-13BF-PrefixNormalGeneratorConnectivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$. A binary word is prefix normal if every contiguous factor contains at most as many ones as the prefix of the same length. A permutation of $1,\\ldots,n$ is a prefix-normal word chain generator if, starting with $1^n$ and setting the positions to zero in the order specified by the permutation, all $n+1$ states are prefix normal, including $1^n$ and $0^n$.\n\nFor every $n$, can any two such generators be joined by a finite sequence of swaps of entries at neighboring positions of the permutation, with every permutation along the sequence still a prefix-normal word chain generator? The sequence may have zero swaps.",
+          "title": "Connectivity of prefix-normal word chain generators",
+          "value": "Connectivity tells whether one valid generating order can reach every other order of the same length by swaps that keep each intervening word chain prefix normal."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$。若一个二进制词的每个连续因子所含的 $1$ 都不多于其等长前缀所含的 $1$，则称该词为前缀正规词。给定 $1,\\ldots,n$ 的一个排列，从 $1^n$ 出发，按排列指定的顺序将对应位置置为 $0$。若包括 $1^n$ 和 $0^n$ 在内的全部 $n+1$ 个状态均为前缀正规词，则称该排列为前缀正规词链生成元。\n\n对每个 $n$，任意两个这样的生成元之间，是否存在一条有限路径，每步交换当前排列中相邻位置上的两项，并且路径上的每个排列仍为前缀正规词链生成元？允许零步路径。",
+          "title": "前缀正规词链生成元的连通性",
+          "value": "连通性决定能否从一个有效生成次序出发，通过保持整条词链前缀正规性的相邻交换，到达同长的所有其他生成次序。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Duncan Adamson",
+          "Moritz Dudey",
+          "Pamela Fleischmann",
+          "Annika Huch"
+        ],
+        "locator": "§3, paragraph before Figure 4 (PDF p. 9). “A question arises whether all prefix normal word chain generators of a certain length are connected by such swaps.” §4 Conclusion (PDF pp. 17–18). “Is there a path from any prefix normal generator to all others, just by swapping neighbouring numbers?”",
+        "path": "README.md",
+        "prior_credit": "Adamson, Dudey, Fleischmann, and Huch explicitly pose the all-pairs question in arXiv v1. Their Lemma 17 supplies validity of each adjacent-ascent exchange. The pinned TrureTuring theorem proves the full connectivity statement by sorting both endpoints into the same decreasing permutation through valid swaps, then reversing one of the paths.",
+        "revision": "5a1da4cfb0ef21e7548d4d251a66a9aead6e6efa",
+        "sha256": "b69495c3eba63142d00d5e2eb8ecfa37805ef20b117c78fea7ae3b7e9034df09"
+      },
+      "state": "preparing",
+      "target_digest": "08d4c2cfe6e4cea92fb6dea28f9dee1d34d32125033c37e8c71dfda2f6d711f5"
+    }
+  }
 }
